@@ -14,17 +14,13 @@
  * }
  */
 class Solution {
-    public boolean isSymmetry(TreeNode left , TreeNode right){
-        if(left == null || right == null){
-            return right == left;
-        }
-
-        if(right.val != left.val) return false;
-
-        return isSymmetry(left.right , right.left) && isSymmetry(left.left , right.right);
+    public boolean solve(TreeNode left , TreeNode right){
+        if(left == null && right == null) return true;
+        if(left == null || right == null) return false;
+        if(left.val != right.val) return false;
+        return solve(left.left , right.right) && solve(left.right , right.left);
     }
     public boolean isSymmetric(TreeNode root) {
-        return root== null || isSymmetry(root.left , root.right);
+        return solve(root.left , root.right);
     }
-
 }
