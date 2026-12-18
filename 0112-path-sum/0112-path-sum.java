@@ -22,7 +22,6 @@ class Solution {
         return solve(root.left , targetSum - root.val) ||solve(root.right , targetSum - root.val);  
     }
     public boolean hasPathSum(TreeNode root, int targetSum) {
-        // if(root == null || targetSum == 0) return false;
        return solve(root, targetSum) ; 
     }
 }
