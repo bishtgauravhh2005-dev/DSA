@@ -1,35 +1,36 @@
 class Solution {
     public int search(int[] nums, int target) {
-        int n = nums.length-1;
-        if(n==0 ){
-            if(target == nums[n]){
-                return 0 ;
+        int n = nums.length - 1;
+        if(n == 0){
+            if(nums[n] == target){
+                return n;
             }
-            else return -1;
+            else{
+                return -1;
+            }
         }
-        int low =0 ;
-        int high = n ;
+        int low = 0 ;
+        int high = n;
         while(low<=high){
-            int mid = low +(high -low)/2;
+            int mid = low + (high - low)/2;
             if(nums[mid] == target){
-                return mid ;
+                return mid;
             }
-            if(nums[low] <= nums[mid]){
-                if(nums[low]<=target && nums[mid]>target){
-                    high = mid-1;
+            if(nums[mid]>target){
+                if(nums[high] < nums[mid] && nums[high]>=target){
+                    low = mid +1;
+                }
+                else{
+                    high = mid -1;
+                }
+            }
+            else {
+                if(nums[low] > nums[mid] && nums[low] <= target){
+                    high = mid -1;
                 }
                 else{
                     low = mid+1;
                 }
-            }
-            else{
-                if(nums[mid]<target && nums[high]>=target){
-                   low = mid+1;
-                }
-                else{
-                    high = mid-1;
-                }
-                
             }
         }
     return -1;
